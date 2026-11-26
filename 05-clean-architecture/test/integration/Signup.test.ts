@@ -1,10 +1,19 @@
-import { expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import { Signup } from "../../src/Signup.ts";
-import AccountRepository from "../../src/AccountRepository.ts";
+import { AccountRepository, AccountRepositoryFake } from "../../src/AccountRepository.ts";
 import { GetAccount } from "../../src/GetAccount.ts";
+import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
+import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
+
+let databaseConnection: IDatabaseConnection;
+let accountRepository: AccountRepository;
+
+beforeEach(async () => {
+    databaseConnection = new PgPromisseAdapter();
+    accountRepository = new AccountRepository(databaseConnection);
+});
 
 test("Deve criar uma conta", async (t) => {
-    const accountRepository = new AccountRepository();
     const signup = new Signup(accountRepository);
     const getAccount = new GetAccount(accountRepository);
     const input = {
@@ -20,4 +29,8 @@ test("Deve criar uma conta", async (t) => {
     expect(outputGetAccount.email).toBe(input.email);
     expect(outputGetAccount.document).toBe(input.document);
     expect(outputGetAccount.password).toBe(input.password);
+});
+
+afterEach(async () => {
+    await databaseConnection.Close();
 });

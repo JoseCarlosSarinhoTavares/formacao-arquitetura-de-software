@@ -1,9 +1,18 @@
-import { expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
 import Order from "../../src/Order.ts";
-import OrderRepository from "../../src/OrderRepository.ts";
+import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
+import { OrderRepository } from "../../src/OrderRepository.ts";
+
+let databaseConnection: IDatabaseConnection;
+let orderRepository: OrderRepository;
+
+beforeEach(async () => {
+    databaseConnection = new PgPromisseAdapter();
+    orderRepository = new OrderRepository(databaseConnection);
+});
 
 test("Deve persistir uma ordem de compra", async (t) => {
-    const orderRepository = new OrderRepository();
     const accountId = crypto.randomUUID();
     const order = Order.Create(accountId, "BTC-USD", "buy", 1, 60000);
     await orderRepository.Save(order);
@@ -21,7 +30,6 @@ test("Deve persistir uma ordem de compra", async (t) => {
 
 test("Deve listar ordens por marketId e status", async (t) => {
     const marketId = `BTC-USD-${Math.random()}`;
-    const orderRepository = new OrderRepository();
     const accountId = crypto.randomUUID();
     const orderBy = Order.Create(accountId, marketId, "buy", 1, 60000);
     await orderRepository.Save(orderBy);
@@ -29,4 +37,8 @@ test("Deve listar ordens por marketId e status", async (t) => {
     await orderRepository.Save(orderSell);
     const orders = await orderRepository.ListByMarketIdAndStatus(marketId, "open");
     expect(orders).toHaveLength(2);
+});
+
+afterEach(async () => {
+    await databaseConnection.Close();
 });

@@ -1,45 +1,6 @@
-import { expect, test, beforeAll, afterAll } from "vitest";
-import type { Server } from "node:http";
-import Api from "../../src/Api.ts";
-import AccountRepository from "../../src/AccountRepository.ts";
-import { Signup } from "../../src/Signup.ts";
-import { GetAccount } from "../../src/GetAccount.ts";
-import { Deposit } from "../../src/Deposit.ts";
-import { PaymentGatewayFake } from "../../src/PaymentGateway.ts";
-import { PlaceOrder } from "../../src/PlaceOrder.ts";
-import { GetOrder } from "../../src/GetOrder.ts";
-import OrderRepository from "../../src/OrderRepository.ts";
-import Mediator from "../../src/Mediator.ts";
-import { ExecuteOrder } from "../../src/ExecuteOrder.ts";
+import { expect, test } from "vitest";
 
-let server: Server;
-let baseUrl: string;
-
-beforeAll(async () => {
-    const accountRepository = new AccountRepository();
-    const orderRepository = new OrderRepository();
-    const paymentGateway = new PaymentGatewayFake();
-    const mediator = new Mediator();
-    const executeOrder = new ExecuteOrder(orderRepository);
-    mediator.Register("orderPlaced", async (event: any) => {
-        await executeOrder.Execute(event.marketId);
-    });
-    const api = new Api(
-        new Signup(accountRepository),
-        new GetAccount(accountRepository),
-        new Deposit(accountRepository, paymentGateway),
-        new PlaceOrder(accountRepository, orderRepository, mediator),
-        new GetOrder(orderRepository));
-    server = api.app.listen(0);
-    await new Promise<void>((resolve) => server.once("listening", () => resolve()));
-    const address = server.address();
-    const port = typeof address === "object" && address !== null ? address.port : 0;
-    baseUrl = `http://localhost:${port}`;
-});
-
-afterAll(async () => {
-    await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
-});
+const baseUrl = "http://localhost:3000";
 
 test("Deve criar uma conta", async () => {
     const input = {

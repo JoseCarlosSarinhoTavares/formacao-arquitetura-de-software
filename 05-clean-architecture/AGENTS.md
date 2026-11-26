@@ -10,7 +10,7 @@
 
 The backend listens on port **3000** (`src/index.ts`). The frontend runs on Vite's
 default port **5173**. The database runs on the default PostgreSQL port **5432**
-(user `postgres`, password `123456`, database `app`).
+(user `postgres`, password `123456`, database `app`, host port `5433`).
 
 ## Install Dependencies
 
@@ -35,7 +35,8 @@ cd frontend/react && npm run dev
 ## Database (Docker)
 
 A PostgreSQL container is defined in `docker/docker-compose.yaml` and runs on port
-**5432**. On first start it initializes the schema from `database/create.sql`.
+**5433** on the host (mapped to `5432` inside the container). On first start it
+initializes the schema from `database/create.sql`.
 
 ```bash
 npm run compose:up    # start the database (detached)

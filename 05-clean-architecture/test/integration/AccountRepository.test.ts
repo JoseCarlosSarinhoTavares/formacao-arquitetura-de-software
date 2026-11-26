@@ -1,9 +1,18 @@
-import { expect, test } from "vitest";
-import AccountRepository from "../../src/AccountRepository.ts";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import Account from "../../src/Account.ts";
+import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
+import { AccountRepository } from "../../src/AccountRepository.ts";
+import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
+
+let databaseConnection: IDatabaseConnection;
+let accountRepository: AccountRepository;
+
+beforeEach(async () => {
+    databaseConnection = new PgPromisseAdapter();
+    accountRepository = new AccountRepository(databaseConnection);
+});
 
 test("Deve persistir uma conta", async (t) => {
-    const accountRepository = new AccountRepository();
     const account = Account.Create("John Doe", "john.doe@example.com", "97456321558", "Password123");
     await accountRepository.Save(account);
     const saveAccount = await accountRepository.GetById(account.accountId);
@@ -15,7 +24,6 @@ test("Deve persistir uma conta", async (t) => {
 });
 
 test("Deve persistir uma conta com recursos", async (t) => {
-    const accountRepository = new AccountRepository();
     const account = Account.Create("John Doe", "john.doe@example.com", "97456321558", "Password123");
     account.Deposit("USD", 100);
     await accountRepository.Save(account);
@@ -25,7 +33,6 @@ test("Deve persistir uma conta com recursos", async (t) => {
 });
 
 test("Deve atualizar uma conta com recursos", async (t) => {
-    const accountRepository = new AccountRepository();
     const account = Account.Create("John Doe", "john.doe@example.com", "97456321558", "Password123");
     account.Deposit("USD", 100);
     await accountRepository.Save(account);
@@ -37,4 +44,8 @@ test("Deve atualizar uma conta com recursos", async (t) => {
     expect(updatedAccount.GetName()).toBe("john Cooper");
     expect(updatedAccount.balances[0]?.assetId).toBe("USD");
     expect(updatedAccount.balances[0]?.quantity).toBe(1100);
+});
+
+afterEach(async () => {
+    await databaseConnection.Close();
 });

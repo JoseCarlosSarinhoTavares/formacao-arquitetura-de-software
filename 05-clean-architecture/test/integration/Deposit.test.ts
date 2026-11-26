@@ -1,19 +1,24 @@
-import { expect, test, afterEach } from "vitest";
-import AccountRepository, { AccountRepositoryFake } from "../../src/AccountRepository.ts";
+import { expect, test, beforeEach, afterEach } from "vitest";
 import sinon from "sinon";
-import { PaymentGatewayFake } from "../../src/PaymentGateway.ts";
+import { PaymentGatewayFake, PaymentGatewayHttp } from "../../src/PaymentGateway.ts";
 import Account from "../../src/Account.ts";
 import { Signup } from "../../src/Signup.ts";
 import { GetAccount } from "../../src/GetAccount.ts";
 import { Deposit } from "../../src/Deposit.ts";
+import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
+import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
+import { AccountRepository, AccountRepositoryFake } from "../../src/AccountRepository.ts";
+import { AxiosAdapter } from "../../src/IHttpClient.ts";
 
-afterEach(() => {
-    sinon.restore();
+let databaseConnection: IDatabaseConnection;
+let accountRepository: AccountRepository;
+
+beforeEach(async () => {
+    databaseConnection = new PgPromisseAdapter();
+    accountRepository = new AccountRepository(databaseConnection);
 });
 
-
 test("Deve fazer dois depósitos do mesmo tipo de recurso em uma conta", async (t) => {
-    const accountRepository = new AccountRepository();
     const paymentGateway = new PaymentGatewayFake();
     const signup = new Signup(accountRepository);
     const getAccount = new GetAccount(accountRepository);
@@ -42,12 +47,15 @@ test("Deve fazer dois depósitos do mesmo tipo de recurso em uma conta", async (
 });
 
 test("Deve fazer um depósito em uma conta com spy", async (t) => {
-    const accountRepository = new AccountRepository();
-    const paymentGateway = new PaymentGatewayFake();
+    const httpClient = new AxiosAdapter();
+    sinon.stub(httpClient, "Post").callsFake(async (url: string) => url.endsWith("/tokens")
+        ? { token_cartao: "token" }
+        : { autorizada: "1" });
+    const paymentGateway = new PaymentGatewayHttp(httpClient);
     const signup = new Signup(accountRepository);
     const getAccount = new GetAccount(accountRepository);
     const deposit = new Deposit(accountRepository, paymentGateway);
-    const processTransactionSpy = sinon.spy(PaymentGatewayFake.prototype, "ProcessTransaction");
+    const processTransactionSpy = sinon.spy(PaymentGatewayHttp.prototype, "ProcessTransaction");
     const inputSignup = {
         name: "John Doe",
         email: "john.doe@example.com",
@@ -79,13 +87,13 @@ test("Deve fazer um depósito em uma conta com spy", async (t) => {
 });
 
 test("Deve fazer um depósito em uma conta com mock", async (t) => {
-    const accountRepository = new AccountRepository();
-    const paymentGateway = new PaymentGatewayFake();
+    const httpClient = new AxiosAdapter();
+    const paymentGateway = new PaymentGatewayHttp(httpClient);
     const signup = new Signup(accountRepository);
     const getAccount = new GetAccount(accountRepository);
     const deposit = new Deposit(accountRepository, paymentGateway);
     const accountRepositoryMock = sinon.mock(AccountRepository.prototype);
-    const paymentGatewayMock = sinon.mock(PaymentGatewayFake.prototype);
+    const paymentGatewayMock = sinon.mock(PaymentGatewayHttp.prototype);
     const inputSignup = {
         name: "John Doe",
         email: "john.doe@example.com",
@@ -150,7 +158,6 @@ test("Deve fazer um depósito em uma conta com fake", async (t) => {
 });
 
 test("Não deve fazer depóssito em uma conta que não existe", async (t) => {
-    const accountRepository = new AccountRepositoryFake();
     const paymentGateway = new PaymentGatewayFake();
     const signup = new Signup(accountRepository);
     const getAccount = new GetAccount(accountRepository);
@@ -165,4 +172,9 @@ test("Não deve fazer depóssito em uma conta que não existe", async (t) => {
         creditCardCvv: "123"
     };
     await expect(() => deposit.Execute(inputDeposit)).rejects.toThrow(new Error("Account not found"));
+});
+
+afterEach(async () => {
+    sinon.restore();
+    await databaseConnection.Close();
 });

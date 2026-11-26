@@ -1,13 +1,22 @@
-import { expect, test } from "vitest";
-import AccountRepository from "../../src/AccountRepository.ts";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { AccountRepository, AccountRepositoryFake } from "../../src/AccountRepository.ts";
 import { PaymentGatewayFake } from "../../src/PaymentGateway.ts";
 import { Signup } from "../../src/Signup.ts";
 import { GetAccount } from "../../src/GetAccount.ts";
 import { Deposit } from "../../src/Deposit.ts";
 import { Withdraw } from "../../src/Withdraw.ts";
+import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
+import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
+
+let databaseConnection: IDatabaseConnection;
+let accountRepository: AccountRepository;
+
+beforeEach(async () => {
+    databaseConnection = new PgPromisseAdapter();
+    accountRepository = new AccountRepository(databaseConnection);
+});
 
 test("Deve fazer um saque na conta", async (t) => {
-    const accountRepository = new AccountRepository();
     const paymentGateway = new PaymentGatewayFake();
     const signup = new Signup(accountRepository);
     const getAccount = new GetAccount(accountRepository);
@@ -42,7 +51,6 @@ test("Deve fazer um saque na conta", async (t) => {
 });
 
 test("Não deve fazer um saque em uma conta que não existe", async (t) => {
-    const accountRepository = new AccountRepository();
     const withdraw = new Withdraw(accountRepository);
     const inputWithdraw = {
         accountId: crypto.randomUUID(),
@@ -53,7 +61,6 @@ test("Não deve fazer um saque em uma conta que não existe", async (t) => {
 });
 
 test("Não deve fazer um saque na conta com saldo insuficiente", async (t) => {
-    const accountRepository = new AccountRepository();
     const paymentGateway = new PaymentGatewayFake();
     const signup = new Signup(accountRepository);
     const getAccount = new GetAccount(accountRepository);
@@ -82,4 +89,8 @@ test("Não deve fazer um saque na conta com saldo insuficiente", async (t) => {
         quantity: 100
     };
     await expect(withdraw.Execute(inputWithdraw)).rejects.toThrow("Insufficient balance");
+});
+
+afterEach(async () => {
+    await databaseConnection.Close();
 });

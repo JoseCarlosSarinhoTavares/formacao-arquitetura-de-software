@@ -1,16 +1,27 @@
-import { expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import { Signup } from "../../src/Signup.ts";
-import AccountRepository from "../../src/AccountRepository.ts";
-import OrderRepository from "../../src/OrderRepository.ts";
+import { AccountRepository, AccountRepositoryFake } from "../../src/AccountRepository.ts";
 import { PlaceOrder } from "../../src/PlaceOrder.ts";
 import { GetOrder } from "../../src/GetOrder.ts";
 import Mediator from "../../src/Mediator.ts";
 import { ExecuteOrder } from "../../src/ExecuteOrder.ts";
+import sinon from "sinon";
+import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
+import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
+import { OrderRepository } from "../../src/OrderRepository.ts";
+
+let databaseConnection: IDatabaseConnection;
+let accountRepository: AccountRepository;
+let orderRepository: OrderRepository;
+
+beforeEach(async () => {
+    databaseConnection = new PgPromisseAdapter();
+    accountRepository = new AccountRepository(databaseConnection);
+    orderRepository = new OrderRepository(databaseConnection);
+});
 
 test("Deve criar uma ordem de compra", async (t) => {
     const marketId = `BTC-USD-${Math.random()}`;
-    const accountRepository = new AccountRepository();
-    const orderRepository = new OrderRepository();
     const signup = new Signup(accountRepository);
     const mediator = new Mediator();
     const placeOrder = new PlaceOrder(accountRepository, orderRepository, mediator);
@@ -41,8 +52,6 @@ test("Deve criar uma ordem de compra", async (t) => {
 
 test("Deve executar uma ordem de compra com uma ordem de venda", async (t) => {
     const marketId = `BTC-USD-${Math.random()}`;
-    const accountRepository = new AccountRepository();
-    const orderRepository = new OrderRepository();
     const signup = new Signup(accountRepository);
     const executeOrder = new ExecuteOrder(orderRepository);
     const mediator = new Mediator();
@@ -86,8 +95,6 @@ test("Deve executar uma ordem de compra com uma ordem de venda", async (t) => {
 
 test("Deve executar uma ordem de compra com duas ordens de venda", async (t) => {
     const marketId = `BTC-USD-${Math.random()}`;
-    const accountRepository = new AccountRepository();
-    const orderRepository = new OrderRepository();
     const signup = new Signup(accountRepository);
     const executeOrder = new ExecuteOrder(orderRepository);
     const mediator = new Mediator();
@@ -139,4 +146,9 @@ test("Deve executar uma ordem de compra com duas ordens de venda", async (t) => 
     expect(outputGetOrderSell2.fillQuantity).toBe(1);
     expect(outputGetOrderSell2.fillPrice).toBe(60000);
     expect(outputGetOrderSell2.status).toBe("closed");
+});
+
+afterEach(async () => {
+    sinon.restore();
+    await databaseConnection.Close();
 });
