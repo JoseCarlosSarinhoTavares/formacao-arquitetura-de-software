@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import Account, { type Balance } from "../../src/Account.ts";
+import Account, { type Balance } from "../../src/Domain/Account.ts";
 
 test("Deve criar uma conta", () => {
     const account = Account.Create("John Doe", "john.doe@example.com", "71428793860", "asdQWE123");

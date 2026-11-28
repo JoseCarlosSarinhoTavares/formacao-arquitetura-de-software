@@ -1,8 +1,9 @@
-import type IAccountRepository from "./AccountRepository.ts";
-import type PaymentGateway from "./PaymentGateway.ts";
-import type IUserCase from "./IUserCase.ts";
 
-export class Deposit implements IUserCase {
+import type PaymentGateway from "../../Infra/Gateway/PaymentGateway.ts";
+import type IAccountRepository from "../../Infra/Repository/AccountRepository.ts";
+import type IUseCase from "./IUseCase.ts";
+
+export class Deposit implements IUseCase {
     constructor(
         readonly accountRepository: IAccountRepository,
         readonly paymentGateway: PaymentGateway

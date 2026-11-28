@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { Signup } from "../../src/Signup.ts";
-import { AccountRepository, AccountRepositoryFake } from "../../src/AccountRepository.ts";
-import { PlaceOrder } from "../../src/PlaceOrder.ts";
-import { GetOrder } from "../../src/GetOrder.ts";
-import Mediator from "../../src/Mediator.ts";
-import { ExecuteOrder } from "../../src/ExecuteOrder.ts";
+import { AccountRepository, AccountRepositoryFake } from "../../src/Infra/Repository/AccountRepository.ts";
+import { Signup } from "../../src/Application/UseCase/Signup.ts";
+import { PlaceOrder } from "../../src/Application/UseCase/PlaceOrder.ts";
+import Mediator from "../../src/Infra/Handler/Mediator.ts";
+import { ExecuteOrder } from "../../src/Application/UseCase/ExecuteOrder.ts";
 import sinon from "sinon";
-import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
-import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
-import { OrderRepository } from "../../src/OrderRepository.ts";
+import { PgPromisseAdapter } from "../../src/Infra/Database/IDatabaseConnection.ts";
+import type IDatabaseConnection from "../../src/Infra/Database/IDatabaseConnection.ts";
+import { OrderRepository } from "../../src/Infra/Repository/OrderRepository.ts";
+import { GetOrder } from "../../src/Application/UseCase/GetOrder.ts";
 
 let databaseConnection: IDatabaseConnection;
 let accountRepository: AccountRepository;

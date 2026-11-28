@@ -1,8 +1,8 @@
-import type IAccountRepository from "./AccountRepository.ts";
-import Account from "./Account.ts";
-import type IUserCase from "./IUserCase.ts";
+import type IAccountRepository from "../../Infra/Repository/AccountRepository.ts";
+import Account from "../../Domain/Account.ts";
+import type IUseCase from "./IUseCase.ts";
 
-export class Signup implements IUserCase {
+export class Signup implements IUseCase {
     constructor(
         readonly accountRepository: IAccountRepository
     ) { }

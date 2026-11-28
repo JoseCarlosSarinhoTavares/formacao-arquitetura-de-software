@@ -1,14 +1,14 @@
 import { expect, test, beforeEach, afterEach } from "vitest";
 import sinon from "sinon";
-import { PaymentGatewayFake, PaymentGatewayHttp } from "../../src/PaymentGateway.ts";
-import Account from "../../src/Account.ts";
-import { Signup } from "../../src/Signup.ts";
-import { GetAccount } from "../../src/GetAccount.ts";
-import { Deposit } from "../../src/Deposit.ts";
-import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
-import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
-import { AccountRepository, AccountRepositoryFake } from "../../src/AccountRepository.ts";
-import { AxiosAdapter, FetchAdapter } from "../../src/IHttpClient.ts";
+import { PaymentGatewayFake, PaymentGatewayHttp } from "../../src/Infra/Gateway/PaymentGateway.ts";
+import Account from "../../src/Domain/Account.ts";
+import { Deposit } from "../../src/Application/UseCase/Deposit.ts";
+import type IDatabaseConnection from "../../src/Infra/Database/IDatabaseConnection.ts";
+import { PgPromisseAdapter } from "../../src/Infra/Database/IDatabaseConnection.ts";
+import { AxiosAdapter, FetchAdapter } from "../../src/Infra/Http/IHttpClient.ts";
+import { Signup } from "../../src/Application/UseCase/Signup.ts";
+import { GetAccount } from "../../src/Application/UseCase/GetAccount.ts";
+import { AccountRepository, AccountRepositoryFake } from "../../src/Infra/Repository/AccountRepository.ts";
 
 let databaseConnection: IDatabaseConnection;
 let accountRepository: AccountRepository;

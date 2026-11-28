@@ -1,5 +1,6 @@
-import Account, { type Balance } from "./Account.ts";
-import type IDatabaseConnection from "./IDatabaseConnection.ts";
+import type { Balance } from "../../Domain/Account.ts";
+import Account from "../../Domain/Account.ts";
+import type IDatabaseConnection from "../Database/IDatabaseConnection.ts";
 
 export default interface IAccountRepository {
     Save (account: Account): Promise<void>;

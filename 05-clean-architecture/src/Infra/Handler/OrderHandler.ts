@@ -1,5 +1,6 @@
-import type { ExecuteOrder } from "./ExecuteOrder.ts";
 import type Mediator from "./Mediator.ts";
+import type { ExecuteOrder } from "../../Application/UseCase/ExecuteOrder.ts";
+
 
 export default class OrderHandler {
     constructor(readonly mediator: Mediator, executeOrder: ExecuteOrder) {

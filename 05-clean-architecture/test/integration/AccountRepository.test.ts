@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
-import Account from "../../src/Account.ts";
-import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
-import { AccountRepository } from "../../src/AccountRepository.ts";
-import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
+import Account from "../../src/Domain/Account.ts";
+import { PgPromisseAdapter } from "../../src/Infra/Database/IDatabaseConnection.ts";
+import type IDatabaseConnection from "../../src/Infra/Database/IDatabaseConnection.ts";
+import { AccountRepository } from "../../src/Infra/Repository/AccountRepository.ts";
 
 let databaseConnection: IDatabaseConnection;
 let accountRepository: AccountRepository;

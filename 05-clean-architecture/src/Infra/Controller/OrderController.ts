@@ -1,6 +1,6 @@
-import type IHttpServer from "./IHttpServer.ts";
-import type { PlaceOrder } from "./PlaceOrder.ts";
-import type { GetOrder } from "./GetOrder.ts";
+import type IHttpServer from "../Http/IHttpServer.ts";
+import type { PlaceOrder } from "../../Application/UseCase/PlaceOrder.ts";
+import type { GetOrder } from "../../Application/UseCase/GetOrder.ts";
 
 export default class OrderController {
     constructor(readonly httpServer: IHttpServer, readonly placeOrder: PlaceOrder, readonly getOrder: GetOrder) {

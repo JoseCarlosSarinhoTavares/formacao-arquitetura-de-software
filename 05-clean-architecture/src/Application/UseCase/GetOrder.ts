@@ -1,7 +1,7 @@
-import type IUserCase from "./IUserCase.ts";
-import type OrderRepository from "./OrderRepository.ts";
+import type IUseCase from "./IUseCase.ts";
+import type OrderRepository from "../../Infra/Repository/OrderRepository.ts";
 
-export class GetOrder implements IUserCase {
+export class GetOrder implements IUseCase {
     constructor(readonly orderRepository: OrderRepository) { }
 
     async Execute(orderId: string): Promise<Output> {

@@ -1,4 +1,4 @@
-import type IHttpClient from "./IHttpClient.ts";
+import type IHttpClient from "../Http/IHttpClient.ts";
 
 export default interface IPaymentGateway {
     ProcessTransaction(input: Input): Promise<any>;

@@ -1,8 +1,8 @@
-import type IUserCase from "./IUserCase.ts";
-import type OrderRepository from "./OrderRepository.ts";
-import Order from "./Order.ts";
+import type IUseCase from "./IUseCase.ts";
+import Order from "../../Domain/Order.ts";
+import type OrderRepository from "../../Infra/Repository/OrderRepository.ts";
 
-export class ExecuteOrder implements IUserCase {
+export class ExecuteOrder implements IUseCase {
     constructor(
         readonly orderRepository: OrderRepository
     ) { }

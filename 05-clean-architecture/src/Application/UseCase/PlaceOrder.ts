@@ -1,10 +1,10 @@
-import type IAccountRepository from "./AccountRepository.ts";
-import type IUserCase from "./IUserCase.ts";
-import type OrderRepository from "./OrderRepository.ts";
-import Order from "./Order.ts";
-import type Mediator from "./Mediator.ts";
+import type IAccountRepository from "../../Infra/Repository/AccountRepository.ts";
+import type IUseCase from "./IUseCase.ts";
+import type OrderRepository from "../../Infra/Repository/OrderRepository.ts";
+import Order from "../../Domain/Order.ts";
+import type Mediator from "../../Infra/Handler/Mediator.ts";
 
-export class PlaceOrder implements IUserCase {
+export class PlaceOrder implements IUseCase {
     constructor(
         readonly accountRepository: IAccountRepository,
         readonly orderRepository: OrderRepository,

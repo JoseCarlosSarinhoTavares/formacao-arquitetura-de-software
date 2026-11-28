@@ -1,5 +1,5 @@
-import type IDatabaseConnection from "./IDatabaseConnection.ts";
-import Order from "./Order.ts";
+import Order from "../../Domain/Order.ts";
+import type IDatabaseConnection from "../Database/IDatabaseConnection.ts";
 
 export default interface IOrderRepository {
     Save (order: Order): Promise<void>;

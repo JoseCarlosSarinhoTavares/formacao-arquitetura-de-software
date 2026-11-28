@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import Order from "../../src/Order.ts";
+import Order from "../../src/Domain/Order.ts";
 
 test("Deve criar uma ordem de compra", async (t) => {
     const accountId = crypto.randomUUID();

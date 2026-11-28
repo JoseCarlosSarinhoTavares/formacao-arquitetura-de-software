@@ -1,4 +1,4 @@
-export default interface IUserCase {
+export default interface IUseCase {
     Execute(input: Input): Promise<Output | void>;
 }
 

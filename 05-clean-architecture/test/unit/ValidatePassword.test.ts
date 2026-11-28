@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import { ValidatePassword } from "../../src/ValidatePassword.ts";
+import { ValidatePassword } from "../../src/Domain/ValidatePassword.ts";
 
 test("Deve validar a senha: %s", () => {
   const password = "asdQWE123";

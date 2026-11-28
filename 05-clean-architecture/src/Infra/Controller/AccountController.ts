@@ -1,6 +1,6 @@
-import type IHttpServer from "./IHttpServer.ts";
-import type { Signup } from "./Signup.ts";
-import type { GetAccount } from "./GetAccount.ts";
+import type { Signup } from "../../Application/UseCase/Signup.ts";
+import type { GetAccount } from "../../Application/UseCase/GetAccount.ts";
+import type IHttpServer from "../Http/IHttpServer.ts";
 
 export default class AccountController {
     constructor(readonly httpServer: IHttpServer, readonly signup: Signup, readonly getAccount: GetAccount) {

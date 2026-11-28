@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import { ValidateName } from "../../src/ValidateName.ts";
+import { ValidateName } from "../../src/Domain/ValidateName.ts";
 
 test("Deve validar o nome", () => {
   const name = "John Doe";

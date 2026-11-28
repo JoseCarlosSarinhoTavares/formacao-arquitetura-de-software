@@ -1,7 +1,7 @@
-import type IAccountRepository from "./AccountRepository.ts";
-import type IUserCase from "./IUserCase.ts";
+import type IAccountRepository from "../../Infra/Repository/AccountRepository.ts";
+import type IUseCase from "./IUseCase.ts";
 
-export class Withdraw implements IUserCase {
+export class Withdraw implements IUseCase {
     constructor(
         readonly accountRepository: IAccountRepository
     ) { }

@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import { ValidateEmail } from "../../src/ValidateEmail.ts";
+import { ValidateEmail } from "../../src/Domain/ValidateEmail.ts";
 
 test("Deve validar o email: %s", () => {
   const email = "john.doe@example.com";

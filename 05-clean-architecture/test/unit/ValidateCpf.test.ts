@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import { ValidateCpf } from "../../src/ValidateCpf.ts";
+import { ValidateCpf } from "../../src/Domain/ValidateCpf.ts";
 
 test.each([
   "974.563.215-58",
