@@ -12,7 +12,7 @@ export default class AccountController {
             };
         })
 
-        httpServer.Route("get", "/accounts/:accountId", async (params: any, body: any) => {
+        httpServer.Route("get", "/accounts/:{accountId}", async (params: any, body: any) => {
             const accountId = params.accountId as string;
             const output = await getAccount.Execute(accountId);
             return output;

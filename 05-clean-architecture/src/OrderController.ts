@@ -12,7 +12,7 @@ export default class OrderController {
             };
         })
 
-        httpServer.Route("get", "/orders/:orderId", async (params: any, body: any) => {
+        httpServer.Route("get", "/orders/:{orderId}", async (params: any, body: any) => {
             const orderId = params.orderId as string;
             const output = await getOrder.Execute(orderId);
             return output;

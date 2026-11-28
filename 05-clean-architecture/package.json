@@ -23,6 +23,7 @@
     "vitest": "^4.1.9"
   },
   "dependencies": {
+    "@hapi/hapi": "^21.4.14",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "axios": "^1.18.0",

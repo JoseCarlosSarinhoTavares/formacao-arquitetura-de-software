@@ -8,7 +8,7 @@ import { Deposit } from "../../src/Deposit.ts";
 import type IDatabaseConnection from "../../src/IDatabaseConnection.ts";
 import { PgPromisseAdapter } from "../../src/IDatabaseConnection.ts";
 import { AccountRepository, AccountRepositoryFake } from "../../src/AccountRepository.ts";
-import { AxiosAdapter } from "../../src/IHttpClient.ts";
+import { AxiosAdapter, FetchAdapter } from "../../src/IHttpClient.ts";
 
 let databaseConnection: IDatabaseConnection;
 let accountRepository: AccountRepository;
@@ -47,7 +47,8 @@ test("Deve fazer dois depósitos do mesmo tipo de recurso em uma conta", async (
 });
 
 test("Deve fazer um depósito em uma conta com spy", async (t) => {
-    const httpClient = new AxiosAdapter();
+    // const httpClient = new AxiosAdapter();
+    const httpClient = new FetchAdapter();
     sinon.stub(httpClient, "Post").callsFake(async (url: string) => url.endsWith("/tokens")
         ? { token_cartao: "token" }
         : { autorizada: "1" });

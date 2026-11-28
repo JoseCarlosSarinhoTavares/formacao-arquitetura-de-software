@@ -13,15 +13,16 @@ import OrderController from "./OrderController.ts";
 import { PgPromisseAdapter } from "./IDatabaseConnection.ts";
 import { AccountRepository } from "./AccountRepository.ts";
 import { OrderRepository } from "./OrderRepository.ts";
-import { ExpressAdapter } from "./IHttpServer.ts";
-import { AxiosAdapter } from "./IHttpClient.ts";
+import { ExpressAdapter, HapiAdapter } from "./IHttpServer.ts";
+import { AxiosAdapter, FetchAdapter } from "./IHttpClient.ts";
 
 const DEFAULT_PORT = 3000;
 const PORT = Number(process.env.PORT ?? DEFAULT_PORT);
-
 const databaseConnection = new PgPromisseAdapter();
 const httpServer = new ExpressAdapter();
-const httpClient = new AxiosAdapter();
+// const httpServer = new HapiAdapter();
+// const httpClient = new AxiosAdapter();
+const httpClient = new FetchAdapter();
 const mediator = new Mediator();
 const accountRepository = new AccountRepository(databaseConnection);
 const orderRepository = new OrderRepository(databaseConnection);
